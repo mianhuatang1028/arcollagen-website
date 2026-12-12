@@ -165,7 +165,7 @@ export function PlatformSection({ t, lang = 'en' }) {
                 ) : (
                   <div className="relative w-full h-full">
                     <img
-                      src="/images/phase-transition-diagram.png"
+                      src="/images/phase-transition-diagram.jpg"
                       alt="Reversible Transparent-to-White Phase Transition Diagram"
                       className="w-full h-full object-cover"
                     />

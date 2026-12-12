@@ -1,15 +1,13 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+
+const LEFT_WING_SRC = '/images/artist-butterfly-left.png'
+const RIGHT_WING_SRC = '/images/artist-butterfly-right.png'
 
 /**
  * Articulated Artist Original Butterfly (`医疗蜕变`)
- * Extracted 1:1 from the bespoke Olympic / Bird's Nest artist artwork on the HQ facade.
- *
- * Engineered specifically for ZERO clipping in iOS Safari & WeChat WKWebView:
- * - No `preserve-3d`, no `rotateY`, no `filter: drop-shadow`, no `will-change-transform`
- * - Explicit high z-index (`z-[9999]`) + `isolation: isolate` so it always flies cleanly
- *   ABOVE every headline, card, and sticky bar
- * - Pure 2D `scaleX` wingbeat with explicit inline `aspectRatio`
+ * Uses pure 2D `scaleX` wingbeat with explicit inline `aspectRatio` for zero clipping
+ * across iOS Safari, WeChat WKWebView, Android Chrome, and Desktop.
  */
 export function ArtistButterfly3D({
   className = 'w-[74vw] max-w-[300px] sm:max-w-none sm:w-[480px] lg:w-[640px]',
@@ -20,22 +18,22 @@ export function ArtistButterfly3D({
       className={`relative select-none ${className}`}
       style={{ aspectRatio: '1230 / 563' }}
     >
-      {/* Left Original Artist Wing */}
       <motion.img
-        src="/images/artist-butterfly-left.png"
+        src={LEFT_WING_SRC}
         alt="Artist original butterfly left wing"
         draggable={false}
+        decoding="sync"
         className="absolute left-0 top-0 w-1/2 h-full block object-contain object-right"
         animate={{ scaleX: [1, 0.48, 1] }}
         transition={{ duration: flapSpeed, repeat: Infinity, ease: 'easeInOut' }}
         style={{ transformOrigin: '100% 50%' }}
       />
 
-      {/* Right Original Artist Wing with Molecular Geometric Triangulation */}
       <motion.img
-        src="/images/artist-butterfly-right.png"
+        src={RIGHT_WING_SRC}
         alt="Artist original butterfly right wing with geometric molecular triangulation"
         draggable={false}
+        decoding="sync"
         className="absolute right-0 top-0 w-1/2 h-full block object-contain object-left"
         animate={{ scaleX: [1, 0.48, 1] }}
         transition={{ duration: flapSpeed, repeat: Infinity, ease: 'easeInOut' }}
@@ -48,11 +46,41 @@ export function ArtistButterfly3D({
 export const MonarchButterflySvg = ArtistButterfly3D
 
 /**
- * Center-Anchored Opening Flight Choreography:
- * Always floats on top (`z-[9999]`, `translate3d(0,0,0)`) so iOS/WeChat WKWebView
- * never pushes the wings behind hero text or clips the lower half.
+ * Preload-Gated Center-Anchored Opening Flight Choreography:
+ * Waits until BOTH wing PNGs are 100% downloaded & decoded in memory BEFORE starting
+ * the flight animation — completely preventing progressive/partial scanline drawing
+ * on slow mobile networks!
  */
 export function MonarchButterflyEntrance({ flightKey = 0 }) {
+  const [imagesReady, setImagesReady] = useState(false)
+
+  useEffect(() => {
+    let cancelled = false
+    const loadImg = (src) =>
+      new Promise((resolve) => {
+        const img = new Image()
+        img.onload = () => {
+          if (typeof img.decode === 'function') {
+            img.decode().catch(() => {}).finally(resolve)
+          } else {
+            resolve()
+          }
+        }
+        img.onerror = resolve
+        img.src = src
+      })
+
+    Promise.all([loadImg(LEFT_WING_SRC), loadImg(RIGHT_WING_SRC)]).then(() => {
+      if (!cancelled) setImagesReady(true)
+    })
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  if (!imagesReady) return null
+
   return (
     <AnimatePresence>
       <motion.div
@@ -63,7 +91,6 @@ export function MonarchButterflyEntrance({ flightKey = 0 }) {
         animate={{ opacity: [1, 1, 1, 0] }}
         transition={{ duration: 6.2, times: [0, 0.78, 0.94, 1], ease: 'easeInOut' }}
       >
-        {/* Subtle trailing geometric triangles echoing the right wing's molecular dissolution */}
         {[0, 1, 2, 3, 4].map((idx) => (
           <motion.div
             key={idx}
@@ -94,7 +121,6 @@ export function MonarchButterflyEntrance({ flightKey = 0 }) {
           </motion.div>
         ))}
 
-        {/* Full Unclipped Original Artist Butterfly */}
         <motion.div
           initial={{
             x: '-95vw',

@@ -77,9 +77,8 @@ export const CONTENT = {
           summary:
             'Closed-loop SPF traceability, cryo-enzymatic α-Gal and telopeptide immunogen cleavage, and optically controllable <25°C clear ⇄ 37°C white reversible self-assembly.',
           cta: 'Enter Core Platform',
-          video: '/videos/phase-transition.mp4',
-          image: '/images/phase-transition-diagram.png',
-          mediaType: 'video',
+          image: '/images/phase-transition-diagram.jpg',
+          mediaType: 'image',
         },
         {
           id: 'products',
@@ -89,7 +88,7 @@ export const CONTENT = {
           summary:
             'Pure Collagen Implant (pre-filled sterile syringes), Cosmetic-Grade High-Solubility Transparent Collagen Raw Material (Code: 237681-15137-2748), Classic Porcelain-White Collagen, and Clinical R&D Pipeline.',
           cta: 'Enter Commercial Products',
-          image: '/images/product-transparent-syringe.png',
+          image: '/images/product-transparent-syringe.jpg',
           mediaType: 'image',
         },
         {
@@ -260,7 +259,7 @@ export const CONTENT = {
           status: 'COMMERCIAL · DUAL-TRACK',
           title: 'Transparent High-Solubility Collagen',
           subtitle: 'Medical Implant & Cosmetic Raw Material',
-          image: '/images/product-transparent-syringe.png',
+          image: '/images/product-transparent-syringe.jpg',
           desc: 'Molecularly dissolved 300 kDa native triple-helix collagen achieving glass-like clarity below 25°C, 34G micro-needle extrusion at 3.5%, and physiological 37°C self-assembly.',
           tags: ['>99.9% Purity', '34G @ 3.5%', 'Code: 237681-15137-2748'],
           placeholder: false,
@@ -270,7 +269,7 @@ export const CONTENT = {
           status: 'COMMERCIAL · STERILE GRADE',
           title: 'Classic Porcelain-White Type I Collagen',
           subtitle: 'High-Density Pre-Assembled Fibrillar Collagen Gel',
-          image: '/images/product-white-collagen.png',
+          image: '/images/product-white-collagen.jpg',
           desc: 'Uniform, luminous porcelain-white native Type I collagen in sterile borosilicate pre-filled syringes. Delivers immediate mechanical support, natural brightening coverage, and biomimetic extracellular scaffolding.',
           tags: ['Pre-Assembled ECM', 'Porcelain Opacity', 'Sterile Class 100'],
           placeholder: false,
@@ -561,9 +560,8 @@ export const CONTENT = {
           summary:
             'SPF 级闭环全链路可追溯源头、低温复合酶精准脱除 α-Gal 与端肽免疫原，以及 <25°C 透明 ⇄ 37°C 均一浓白可控可逆自组装。',
           cta: '进入技术平台',
-          video: '/videos/phase-transition.mp4',
-          image: '/images/phase-transition-diagram.png',
-          mediaType: 'video',
+          image: '/images/phase-transition-diagram.jpg',
+          mediaType: 'image',
         },
         {
           id: 'products',
@@ -573,7 +571,7 @@ export const CONTENT = {
           summary:
             '纯胶原植入剂（预灌封无菌注射器）、化妆品级透明高溶解胶原蛋白原料（报送码：237681-15137-2748）、经典浓白 I 型胶原及临床在研管线。',
           cta: '进入商业产品',
-          image: '/images/product-transparent-syringe.png',
+          image: '/images/product-transparent-syringe.jpg',
           mediaType: 'image',
         },
         {
@@ -744,7 +742,7 @@ export const CONTENT = {
           status: '已商业化 · 双轨交付',
           title: '透明高溶解可再生胶原系列',
           subtitle: '纯胶原植入剂 & 化妆品原料',
-          image: '/images/product-transparent-syringe.png',
+          image: '/images/product-transparent-syringe.jpg',
           desc: '完整 300 kDa 天然三螺旋活性再生胶原蛋白生物材料，25°C 以下呈现澄澈透明态，3.5% 高浓度支持 34G 顺滑推注，37°C 生理条件下可控自组装。',
           tags: ['纯度 >99.9%', '34G @ 3.5%', '报送码 237681-15137-2748'],
           placeholder: false,
@@ -754,7 +752,7 @@ export const CONTENT = {
           status: '已商业化 · 无菌级别',
           title: '经典浓白 I 型胶原蛋白',
           subtitle: '高密度预组装纤维态天然 I 型胶原凝胶',
-          image: '/images/product-white-collagen.png',
+          image: '/images/product-white-collagen.jpg',
           desc: '采用百级 GMP 无菌工艺制备的均一浓白天然 I 型胶原预灌封凝胶，兼具即刻结构力学支撑、自然提亮与仿生细胞外基质修复效能。',
           tags: ['预组装纤维态', '均一浓白质地', '百级 GMP 无菌'],
           placeholder: false,

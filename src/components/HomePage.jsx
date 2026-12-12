@@ -21,6 +21,8 @@ export function HomePage({ t, lang, onNavigate, onReplayButterfly }) {
           <motion.img
             src="/images/hero-transparent-array.jpg"
             alt="Full-bleed macro transparent high-solubility 300 kDa collagen pre-filled syringes"
+            fetchPriority="high"
+            decoding="async"
             initial={{ scale: 1.05, opacity: 0.85 }}
             animate={{ scale: [1.02, 1.05, 1.02], opacity: 1 }}
             transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
@@ -208,6 +210,8 @@ export function HomePage({ t, lang, onNavigate, onReplayButterfly }) {
                     <img
                       src={chapter.image}
                       alt={chapter.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-700"
                     />
                   )}
