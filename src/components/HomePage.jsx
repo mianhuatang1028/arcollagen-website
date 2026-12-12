@@ -1,7 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, ArrowDown, Sparkles } from 'lucide-react'
-import { ArtistButterfly3D } from './MonarchButterflyIntro'
 
 /**
  * Teoxane-Inspired Editorial Home Page
@@ -215,11 +214,6 @@ export function HomePage({ t, lang, onNavigate, onReplayButterfly }) {
                   <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#FAF8F5]/88 backdrop-blur-md border border-[#16202A]/10 font-mono text-xs font-medium text-[#0F1720]">
                     {chapter.num}
                   </span>
-                  {chapter.butterflyEcho && (
-                    <div className="pointer-events-none absolute top-2.5 right-3 opacity-90 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-transform duration-700">
-                      <ArtistButterfly3D className="w-20" flapSpeed={0.7} />
-                    </div>
-                  )}
                 </div>
 
                 {/* Title-Only Footer Bar (Zero Descriptive Paragraph) */}
