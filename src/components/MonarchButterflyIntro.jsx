@@ -2,49 +2,58 @@ import React from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 /**
- * Monumental 3D Articulated Artist Original Butterfly (`医疗蜕变`)
+ * Monumental Articulated Artist Original Butterfly (`医疗蜕变`)
  * Built directly from the pixel-exact transparent PNGs extracted from the original bespoke
  * Olympic / Bird's Nest artist artwork installed on the corporate headquarters facade:
  * - Left Wing: `/images/artist-butterfly-left.png`
  * - Right Wing (with white geometric molecular triangulation): `/images/artist-butterfly-right.png`
- * Both halves flap independently along the central thorax hinge in true 3D perspective.
+ *
+ * Uses smooth 2D perspective wingbeat (`scaleX` + subtle `skewY`) instead of `preserve-3d`
+ * `rotateY` to completely eliminate iOS Safari / WeChat WebView 3D plane-intersection clipping
+ * (where only the top wingtip could be seen on mobile).
  */
 export function ArtistButterfly3D({
-  className = 'w-[72vw] max-w-[300px] sm:max-w-none sm:w-[480px] lg:w-[660px]',
+  className = 'w-[74vw] max-w-[310px] sm:max-w-none sm:w-[480px] lg:w-[660px]',
   flapSpeed = 0.56,
 }) {
   return (
     <div
-      className={`relative aspect-[1230/563] select-none overflow-visible ${className}`}
-      style={{ perspective: 1400, transformStyle: 'preserve-3d' }}
+      className={`relative select-none ${className}`}
+      style={{ aspectRatio: '1230 / 563' }}
     >
       {/* Left Original Artist Wing */}
       <motion.div
-        className="absolute left-0 top-0 w-1/2 h-full"
-        animate={{ rotateY: [8, 46, 8] }}
+        className="absolute left-0 top-0 w-1/2 h-full will-change-transform"
+        animate={{
+          scaleX: [1, 0.44, 1],
+          skewY: [0, -7, 0],
+        }}
         transition={{ duration: flapSpeed, repeat: Infinity, ease: 'easeInOut' }}
-        style={{ transformOrigin: '100% 50%', backfaceVisibility: 'visible' }}
+        style={{ transformOrigin: '100% 50%' }}
       >
         <img
           src="/images/artist-butterfly-left.png"
           alt="Artist original butterfly left wing"
           draggable={false}
-          className="w-full h-full object-contain object-right"
+          className="w-full h-full block object-contain object-right"
         />
       </motion.div>
 
       {/* Right Original Artist Wing with Molecular Geometric Triangulation */}
       <motion.div
-        className="absolute right-0 top-0 w-1/2 h-full"
-        animate={{ rotateY: [-8, -46, -8] }}
+        className="absolute right-0 top-0 w-1/2 h-full will-change-transform"
+        animate={{
+          scaleX: [1, 0.44, 1],
+          skewY: [0, 7, 0],
+        }}
         transition={{ duration: flapSpeed, repeat: Infinity, ease: 'easeInOut' }}
-        style={{ transformOrigin: '0% 50%', backfaceVisibility: 'visible' }}
+        style={{ transformOrigin: '0% 50%' }}
       >
         <img
           src="/images/artist-butterfly-right.png"
           alt="Artist original butterfly right wing with geometric molecular triangulation"
           draggable={false}
-          className="w-full h-full object-contain object-left"
+          className="w-full h-full block object-contain object-left"
         />
       </motion.div>
     </div>
@@ -55,10 +64,9 @@ export function ArtistButterfly3D({
 export const MonarchButterflySvg = ArtistButterfly3D
 
 /**
- * Center-Anchored Opening Flight Choreography (100% unclipped on Mobile & Desktop):
- * Sweeps smoothly from bottom-left, glides dead-center across the hero canvas so the FULL
- * wingspan is completely visible on phones (360–430px) and desktop (1440px+), then exits
- * majestically toward upper-right.
+ * Center-Anchored Opening Flight Choreography (100% unclipped on iOS Safari, WeChat, Android & Desktop):
+ * Sweeps smoothly from bottom-left, glides dead-center across the viewport so the FULL
+ * wingspan is completely visible on phones and desktop, then exits toward upper-right.
  */
 export function MonarchButterflyEntrance({ flightKey = 0 }) {
   return (
@@ -101,7 +109,7 @@ export function MonarchButterflyEntrance({ flightKey = 0 }) {
           </motion.div>
         ))}
 
-        {/* Monumental Original Artist Butterfly — anchored dead-center for zero clipping */}
+        {/* Monumental Original Artist Butterfly — flat 2D compositor layer for zero clipping */}
         <motion.div
           initial={{
             x: '-95vw',
@@ -122,7 +130,7 @@ export function MonarchButterflyEntrance({ flightKey = 0 }) {
             times: [0, 0.28, 0.54, 0.8, 1],
             ease: [0.22, 0.72, 0.32, 1],
           }}
-          className="drop-shadow-[0_24px_38px_rgba(22,32,42,0.22)]"
+          style={{ filter: 'drop-shadow(0 18px 28px rgba(22,32,42,0.18))' }}
         >
           <ArtistButterfly3D
             className="w-[74vw] max-w-[310px] sm:max-w-none sm:w-[480px] lg:w-[660px]"
