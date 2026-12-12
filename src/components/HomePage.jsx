@@ -93,27 +93,32 @@ export function HomePage({ t, lang, onNavigate, onReplayButterfly }) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.32 }}
-              className="mt-9 flex flex-wrap items-center gap-3.5"
+              className="mt-9 flex flex-col items-start gap-2.5 sm:gap-3"
             >
-              <button
-                type="button"
-                onClick={() => onNavigate('science')}
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#16202A] text-[#FAF8F5] text-xs sm:text-sm font-medium tracking-wide hover:bg-[#2B5B7E] transition-colors shadow-[0_12px_28px_-10px_rgba(22,32,42,0.35)]"
-              >
-                <span>{t.home.ctaPrimary}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('products')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/82 hover:bg-white border border-[#16202A]/12 backdrop-blur-md text-xs sm:text-sm font-medium text-[#16202A] transition-colors"
-              >
-                <span>{t.home.ctaSecondary}</span>
-              </button>
+              {/* Row 1: Two primary buttons always side-by-side on one row */}
+              <div className="flex items-center gap-2.5 sm:gap-3.5 w-full sm:w-auto flex-nowrap">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('science')}
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-4 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#16202A] text-[#FAF8F5] text-xs sm:text-sm font-medium tracking-wide whitespace-nowrap hover:bg-[#2B5B7E] transition-colors shadow-[0_12px_28px_-10px_rgba(22,32,42,0.35)]"
+                >
+                  <span>{t.home.ctaPrimary}</span>
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('products')}
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-3 sm:py-3.5 rounded-full bg-white/82 hover:bg-white border border-[#16202A]/12 backdrop-blur-md text-xs sm:text-sm font-medium text-[#16202A] whitespace-nowrap transition-colors"
+                >
+                  <span>{t.home.ctaSecondary}</span>
+                </button>
+              </div>
+
+              {/* Row 2: Replay Butterfly cleanly below on its own line */}
               <button
                 type="button"
                 onClick={onReplayButterfly}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[11px] font-mono text-[#6A7886] hover:text-[#E87722] transition-colors"
+                className="inline-flex items-center gap-1.5 px-2 py-1.5 rounded-full text-[11px] font-mono text-[#6A7886] hover:text-[#E87722] transition-colors"
                 title={t.nav.replayButterfly}
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#E87722]" />
