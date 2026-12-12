@@ -28,35 +28,35 @@ export function ProductsSection({ t, lang = 'en', onSelectTrack, onNavigate }) {
           transition={{ duration: 0.65 }}
           className="max-w-3xl"
         >
-          <span className="font-mono text-xs font-medium tracking-[0.22em] text-[#2B5B7E] uppercase">
+          <span className="text-xs font-medium tracking-[0.14em] text-[#2B5B7E] uppercase">
             {t.products.eyebrow}
           </span>
-          <h1 className="mt-4 font-serif text-3xl sm:text-4xl lg:text-[48px] font-normal tracking-[-0.015em] leading-[1.14] text-[#0F1720]">
+          <h1 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.015em] leading-[1.18] text-[#0F1720]">
             {t.products.title}
           </h1>
-          <p className="mt-5 text-base sm:text-lg text-[#4A5868] leading-relaxed font-light">
+          <p className="mt-5 text-sm sm:text-[15px] text-[#4A5868] leading-relaxed">
             {t.products.subtitle}
           </p>
         </motion.div>
 
-        {/* Flagship Dual-Track Commercial Showcase (Warm Translucent Alabaster) */}
+        {/* Flagship Dual-Track Commercial Showcase */}
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.08 }}
-          className="mt-14 rounded-3xl glass-warm p-6 sm:p-10 relative overflow-hidden"
+          className="mt-12 rounded-3xl glass-warm p-6 sm:p-10 relative overflow-hidden"
         >
           <div className="pointer-events-none absolute -top-24 -right-24 w-[380px] h-[380px] rounded-full bg-[#DCEAF4]/55 blur-[110px]" />
 
           <div className="relative z-10 pb-8 border-b border-[#16202A]/10">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EDF5FA] border border-[#2B5B7E]/15 text-[11px] font-mono tracking-[0.15em] text-[#2B5B7E] uppercase">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EDF5FA] border border-[#2B5B7E]/15 text-xs font-medium tracking-[0.08em] text-[#2B5B7E] uppercase">
               <Sparkles className="w-3.5 h-3.5" />
               {t.products.flagshipBanner.badge}
             </span>
-            <h2 className="mt-4 font-serif text-2xl sm:text-3xl lg:text-[36px] text-[#0F1720]">
+            <h2 className="mt-4 font-serif text-2xl sm:text-3xl font-normal text-[#0F1720]">
               {t.products.flagshipBanner.title}
             </h2>
-            <p className="mt-2.5 max-w-2xl text-sm text-[#4A5868] font-light leading-relaxed">
+            <p className="mt-2.5 max-w-2xl text-sm sm:text-[15px] text-[#4A5868] leading-relaxed">
               {t.products.flagshipBanner.subtitle}
             </p>
           </div>
@@ -66,27 +66,27 @@ export function ProductsSection({ t, lang = 'en', onSelectTrack, onNavigate }) {
             <div className="rounded-2xl bg-white/85 border border-[#16202A]/10 p-6 sm:p-7 flex flex-col justify-between hover:border-[#2B5B7E]/35 transition-colors shadow-sm">
               <div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-[11px] tracking-[0.16em] text-[#2B5B7E] uppercase">
+                  <span className="text-xs font-medium tracking-[0.1em] text-[#2B5B7E] uppercase">
                     {t.products.flagshipBanner.offeringA.code}
                   </span>
                   <div className="p-2 rounded-xl bg-[#EDF5FA] text-[#2B5B7E]">
                     <Syringe className="w-5 h-5" />
                   </div>
                 </div>
-                <h3 className="mt-4 text-2xl font-semibold text-[#0F1720]">
+                <h3 className="mt-4 text-lg font-semibold text-[#0F1720]">
                   {t.products.flagshipBanner.offeringA.title}
                 </h3>
                 <p className="mt-1 text-xs font-medium text-[#2B5B7E]">
                   {t.products.flagshipBanner.offeringA.subtitle}
                 </p>
-                <p className="mt-4 text-sm text-[#4A5868] leading-relaxed font-light">
+                <p className="mt-4 text-sm sm:text-[15px] text-[#4A5868] leading-relaxed">
                   {t.products.flagshipBanner.offeringA.desc}
                 </p>
 
                 <dl className="mt-6 space-y-3 border-t border-[#16202A]/10 pt-5">
                   {t.products.flagshipBanner.offeringA.specs.map((s) => (
                     <div key={s.k} className="flex flex-col sm:flex-row sm:justify-between gap-1 text-xs">
-                      <dt className="font-mono text-[#6A7886] uppercase">{s.k}</dt>
+                      <dt className="font-medium text-[#6A7886] uppercase tracking-[0.06em]">{s.k}</dt>
                       <dd className="font-medium text-[#0F1720] sm:text-right">{s.v}</dd>
                     </div>
                   ))}
@@ -107,14 +107,14 @@ export function ProductsSection({ t, lang = 'en', onSelectTrack, onNavigate }) {
             <div className="rounded-2xl bg-gradient-to-br from-[#EDF5FA]/85 via-white/90 to-[#FAF8F5] border border-[#2B5B7E]/20 p-6 sm:p-7 flex flex-col justify-between hover:border-[#2B5B7E]/45 transition-colors shadow-sm">
               <div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-[11px] tracking-[0.16em] text-[#2B5B7E] uppercase">
+                  <span className="text-xs font-medium tracking-[0.1em] text-[#2B5B7E] uppercase">
                     {t.products.flagshipBanner.offeringB.code}
                   </span>
                   <div className="p-2 rounded-xl bg-white text-[#2B5B7E] border border-[#2B5B7E]/15">
                     <FlaskConical className="w-5 h-5" />
                   </div>
                 </div>
-                <h3 className="mt-4 text-2xl font-semibold text-[#0F1720]">
+                <h3 className="mt-4 text-lg font-semibold text-[#0F1720]">
                   {t.products.flagshipBanner.offeringB.title}
                 </h3>
                 <p className="mt-1 text-xs font-medium text-[#2B5B7E]">
@@ -124,39 +124,39 @@ export function ProductsSection({ t, lang = 'en', onSelectTrack, onNavigate }) {
                 {/* Highlighted NMPA Cosmetic Raw Material Submission Code */}
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white border border-[#2B5B7E]/25 px-4 py-3 shadow-sm">
                   <div>
-                    <div className="text-[10px] font-mono uppercase tracking-[0.15em] text-[#6A7886]">
+                    <div className="text-xs font-medium text-[#6A7886]">
                       {t.products.flagshipBanner.offeringB.submissionLabel}
                     </div>
-                    <div className="mt-0.5 font-mono text-base sm:text-lg font-semibold tracking-wider text-[#0F1720]">
+                    <div className="mt-0.5 font-mono text-base font-semibold tracking-wider text-[#0F1720]">
                       {t.products.flagshipBanner.offeringB.submissionCode}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={handleCopyCode}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF8F5] hover:bg-[#EDF5FA] border border-[#16202A]/12 text-[11px] font-mono text-[#16202A] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF8F5] hover:bg-[#EDF5FA] border border-[#16202A]/12 text-xs font-medium text-[#16202A] transition-colors"
                   >
                     {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>
                       {copied
                         ? lang === 'zh'
                           ? '已复制'
-                          : 'COPIED'
+                          : 'Copied'
                         : lang === 'zh'
                           ? '复制报送码'
-                          : 'COPY'}
+                          : 'Copy'}
                     </span>
                   </button>
                 </div>
 
-                <p className="mt-4 text-sm text-[#4A5868] leading-relaxed font-light">
+                <p className="mt-4 text-sm sm:text-[15px] text-[#4A5868] leading-relaxed">
                   {t.products.flagshipBanner.offeringB.desc}
                 </p>
 
                 <dl className="mt-5 space-y-3 border-t border-[#16202A]/10 pt-5">
                   {t.products.flagshipBanner.offeringB.specs.map((s) => (
                     <div key={s.k} className="flex flex-col sm:flex-row sm:justify-between gap-1 text-xs">
-                      <dt className="font-mono text-[#6A7886] uppercase">{s.k}</dt>
+                      <dt className="font-medium text-[#6A7886] uppercase tracking-[0.06em]">{s.k}</dt>
                       <dd className="font-medium text-[#0F1720] sm:text-right">{s.v}</dd>
                     </div>
                   ))}
@@ -176,20 +176,19 @@ export function ProductsSection({ t, lang = 'en', onSelectTrack, onNavigate }) {
         </motion.div>
 
         {/* 3-Column Commercial Product Matrix */}
-        <div className="mt-14">
+        <div className="mt-12">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-semibold text-[#0F1720] tracking-tight">
+            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#0F1720] tracking-tight">
               {t.products.matrixTitle}
             </h2>
-            <span className="font-mono text-xs text-[#6A7886]">
-              {lang === 'zh' ? '03 产品线' : '03 COLUMNS'}
+            <span className="text-xs font-medium text-[#6A7886] uppercase tracking-[0.1em]">
+              {lang === 'zh' ? '03 产品线' : '03 Columns'}
             </span>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
             {t.products.cards.map((card, idx) =>
               card.placeholder ? (
-                /* Frosted Glass Reserved Clinical R&D Slot */
                 <motion.div
                   key={card.id}
                   initial={{ opacity: 0, y: 20 }}
@@ -207,7 +206,7 @@ export function ProductsSection({ t, lang = 'en', onSelectTrack, onNavigate }) {
                       <div className="relative z-10 w-14 h-14 rounded-2xl bg-white/85 border border-[#16202A]/10 backdrop-blur-xl flex items-center justify-center text-[#2B5B7E] mb-4 shadow-sm">
                         <Lock className="w-6 h-6" />
                       </div>
-                      <span className="relative z-10 font-mono text-[10px] tracking-[0.2em] text-[#0F1720] uppercase px-3 py-1 rounded-full bg-white/85 border border-[#16202A]/10">
+                      <span className="relative z-10 text-xs font-medium tracking-[0.08em] text-[#0F1720] uppercase px-3 py-1 rounded-full bg-white/85 border border-[#16202A]/10">
                         {card.status}
                       </span>
                       <div className="relative z-10 mt-3 text-xs text-[#4A5868] max-w-[220px] leading-relaxed">
@@ -216,13 +215,13 @@ export function ProductsSection({ t, lang = 'en', onSelectTrack, onNavigate }) {
                     </div>
 
                     <div className="mt-5">
-                      <span className="font-mono text-[10px] tracking-[0.18em] text-[#6A7886] uppercase">
+                      <span className="text-xs font-medium tracking-[0.08em] text-[#6A7886] uppercase">
                         {card.status}
                       </span>
                       <h3 className="mt-1.5 text-lg font-semibold text-[#0F1720] leading-snug">
                         {card.title}
                       </h3>
-                      <p className="mt-2.5 text-sm text-[#4A5868] leading-relaxed font-light">
+                      <p className="mt-2.5 text-sm text-[#4A5868] leading-relaxed">
                         {card.desc}
                       </p>
                     </div>
@@ -232,7 +231,7 @@ export function ProductsSection({ t, lang = 'en', onSelectTrack, onNavigate }) {
                     {card.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-1 rounded-full bg-white/90 border border-[#16202A]/10 text-[11px] font-mono text-[#4A5868]"
+                        className="px-2.5 py-1 rounded-full bg-white/90 border border-[#16202A]/10 text-xs font-medium text-[#4A5868]"
                       >
                         {tag}
                       </span>
@@ -254,7 +253,7 @@ export function ProductsSection({ t, lang = 'en', onSelectTrack, onNavigate }) {
                         alt={card.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md border border-[#16202A]/10 font-mono text-[10px] tracking-[0.14em] text-[#0F1720] uppercase">
+                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md border border-[#16202A]/10 text-xs font-medium tracking-[0.06em] text-[#0F1720] uppercase">
                         {card.status}
                       </span>
                     </div>
@@ -264,7 +263,7 @@ export function ProductsSection({ t, lang = 'en', onSelectTrack, onNavigate }) {
                         {card.title}
                       </h3>
                       <p className="mt-1 text-xs font-medium text-[#2B5B7E]">{card.subtitle}</p>
-                      <p className="mt-2.5 text-sm text-[#4A5868] leading-relaxed font-light">
+                      <p className="mt-2.5 text-sm text-[#4A5868] leading-relaxed">
                         {card.desc}
                       </p>
                     </div>
@@ -274,7 +273,7 @@ export function ProductsSection({ t, lang = 'en', onSelectTrack, onNavigate }) {
                     {card.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-1 rounded-full bg-[#EDF5FA] border border-[#2B5B7E]/15 text-[11px] font-mono text-[#2B5B7E]"
+                        className="px-2.5 py-1 rounded-full bg-[#EDF5FA] border border-[#2B5B7E]/15 text-xs font-medium text-[#2B5B7E]"
                       >
                         {tag}
                       </span>

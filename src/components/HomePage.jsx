@@ -172,10 +172,10 @@ export function HomePage({ t, lang, onNavigate, onReplayButterfly }) {
             className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12"
           >
             <div>
-              <span className="font-mono text-[11px] font-medium tracking-[0.24em] text-[#2B5B7E] uppercase">
+              <span className="text-xs font-medium tracking-[0.14em] text-[#2B5B7E] uppercase">
                 {t.home.chaptersEyebrow}
               </span>
-              <h2 className="mt-2.5 font-serif text-3xl sm:text-4xl font-normal tracking-[-0.015em] text-[#0F1720]">
+              <h2 className="mt-2.5 font-serif text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-[#0F1720]">
                 {t.home.chaptersTitle}
               </h2>
             </div>
@@ -212,7 +212,7 @@ export function HomePage({ t, lang, onNavigate, onReplayButterfly }) {
                       className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-700"
                     />
                   )}
-                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#FAF8F5]/88 backdrop-blur-md border border-[#16202A]/10 font-mono text-[10px] font-medium text-[#0F1720]">
+                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#FAF8F5]/88 backdrop-blur-md border border-[#16202A]/10 font-mono text-xs font-medium text-[#0F1720]">
                     {chapter.num}
                   </span>
                   {chapter.butterflyEcho && (
@@ -224,7 +224,7 @@ export function HomePage({ t, lang, onNavigate, onReplayButterfly }) {
 
                 {/* Title-Only Footer Bar (Zero Descriptive Paragraph) */}
                 <div className="mt-4 px-2 pb-1.5 flex items-center justify-between gap-3">
-                  <h3 className="font-serif text-xl sm:text-2xl text-[#0F1720] tracking-tight group-hover:text-[#2B5B7E] transition-colors">
+                  <h3 className="text-lg font-semibold text-[#0F1720] tracking-tight group-hover:text-[#2B5B7E] transition-colors">
                     {chapter.title}
                   </h3>
                   <span className="w-8 h-8 rounded-full border border-[#16202A]/15 group-hover:border-[#2B5B7E] group-hover:bg-[#2B5B7E] group-hover:text-white flex items-center justify-center text-[#16202A] transition-all shrink-0">

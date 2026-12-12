@@ -5,7 +5,6 @@ import { GraduationCap } from 'lucide-react'
 /**
  * Dedicated Page 05 — Academic & Industrial Pedigree
  * Strictly institutional descriptions ONLY (ZERO personal names, ZERO portraits).
- * Incorporates user-approved optical visuals (图1 & 图3) as subtle translucent Swiss editorial headers.
  */
 export function PedigreePage({ t }) {
   return (
@@ -18,18 +17,17 @@ export function PedigreePage({ t }) {
             transition={{ duration: 0.65 }}
             className="lg:col-span-7"
           >
-            <span className="font-mono text-xs font-medium tracking-[0.22em] text-[#2B5B7E] uppercase">
+            <span className="text-xs font-medium tracking-[0.14em] text-[#2B5B7E] uppercase">
               {t.pedigree.eyebrow}
             </span>
-            <h1 className="mt-4 font-serif text-3xl sm:text-4xl lg:text-[48px] font-normal tracking-[-0.015em] leading-[1.14] text-[#0F1720]">
+            <h1 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.015em] leading-[1.18] text-[#0F1720]">
               {t.pedigree.title}
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-[#4A5868] leading-relaxed font-light">
+            <p className="mt-5 text-sm sm:text-[15px] text-[#4A5868] leading-relaxed">
               {t.pedigree.subtitle}
             </p>
           </motion.div>
 
-          {/* Subtle Optical Glass Visual Pair (图1 & 图3) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -56,8 +54,7 @@ export function PedigreePage({ t }) {
           </motion.div>
         </div>
 
-        {/* 6 Institutional Pedigree Cards (1st: Renmin University of China) */}
-        <div className="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {t.pedigree.institutions.map((inst, idx) => (
             <motion.div
               key={inst.code}
@@ -69,16 +66,16 @@ export function PedigreePage({ t }) {
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#2B5B7E] px-3 py-1 rounded-full bg-[#EDF5FA] border border-[#2B5B7E]/15">
+                <span className="font-mono text-xs font-medium tracking-[0.12em] text-[#2B5B7E] px-3 py-1 rounded-full bg-[#EDF5FA] border border-[#2B5B7E]/15">
                   {inst.code}
                 </span>
                 <GraduationCap className="w-5 h-5 text-[#7D8B99]" />
               </div>
               <div className="mt-6">
-                <h2 className="text-lg font-semibold text-[#0F1720] leading-snug">
+                <h3 className="text-lg font-semibold text-[#0F1720] leading-snug">
                   {inst.name}
-                </h2>
-                <p className="mt-2.5 text-sm text-[#4A5868] leading-relaxed font-light">
+                </h3>
+                <p className="mt-2.5 text-sm text-[#4A5868] leading-relaxed">
                   {inst.role}
                 </p>
               </div>

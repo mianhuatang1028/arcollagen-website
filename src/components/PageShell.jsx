@@ -18,7 +18,7 @@ export function PageShell({ pageId, t, onNavigate, children }) {
         <button
           type="button"
           onClick={() => onNavigate('home')}
-          className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.16em] uppercase text-[#4A5868] hover:text-[#0F1720] transition-colors group"
+          className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.12em] uppercase text-[#4A5868] hover:text-[#0F1720] transition-colors group"
         >
           <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
           <span>{t.nav.backHome}</span>
@@ -33,10 +33,10 @@ export function PageShell({ pageId, t, onNavigate, children }) {
         <div className="border-t border-[#16202A]/10 bg-[#F2EFE9]/70">
           <div className="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-16 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
-              <div className="font-mono text-[11px] tracking-[0.22em] uppercase text-[#6A7886]">
-                {t.nav.nextChapter} · {nextChapterMeta.num}
+              <div className="text-xs font-medium tracking-[0.14em] uppercase text-[#6A7886]">
+                {t.nav.nextChapter} · <span className="font-mono">{nextChapterMeta.num}</span>
               </div>
-              <div className="mt-2 font-serif text-3xl sm:text-4xl text-[#0F1720]">
+              <div className="mt-2 font-serif text-2xl sm:text-3xl font-normal text-[#0F1720]">
                 {nextChapterMeta.title}
               </div>
             </div>

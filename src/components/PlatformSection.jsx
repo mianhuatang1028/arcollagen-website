@@ -40,19 +40,19 @@ export function PlatformSection({ t, lang = 'en' }) {
           transition={{ duration: 0.65 }}
           className="max-w-3xl"
         >
-          <span className="font-mono text-xs font-medium tracking-[0.22em] text-[#2B5B7E] uppercase">
+          <span className="text-xs font-medium tracking-[0.14em] text-[#2B5B7E] uppercase">
             {t.platform.eyebrow}
           </span>
-          <h1 className="mt-4 font-serif text-3xl sm:text-4xl lg:text-[48px] font-normal tracking-[-0.015em] leading-[1.14] text-[#0F1720]">
+          <h1 className="mt-3 font-serif text-3xl sm:text-4xl lg:text-[42px] font-normal tracking-[-0.015em] leading-[1.18] text-[#0F1720]">
             {t.platform.title}
           </h1>
-          <p className="mt-5 text-base sm:text-lg text-[#4A5868] leading-relaxed font-light">
+          <p className="mt-5 text-sm sm:text-[15px] text-[#4A5868] leading-relaxed">
             {t.platform.subtitle}
           </p>
         </motion.div>
 
         {/* Three Warm-Glass Pillars */}
-        <div className="mt-14 grid md:grid-cols-3 gap-6">
+        <div className="mt-12 grid md:grid-cols-3 gap-6">
           {t.platform.pillars.map((pillar, idx) => {
             const Icon = pillarIcons[idx]
             return (
@@ -65,17 +65,17 @@ export function PlatformSection({ t, lang = 'en' }) {
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] tracking-[0.18em] text-[#2B5B7E]">
-                      {pillar.index} / {pillar.tag}
+                    <span className="text-xs font-medium tracking-[0.1em] text-[#2B5B7E] uppercase">
+                      <span className="font-mono">{pillar.index}</span> / {pillar.tag}
                     </span>
                     <div className="p-2.5 rounded-xl bg-[#EDF5FA] border border-[#2B5B7E]/15 text-[#2B5B7E]">
                       <Icon className="w-5 h-5" />
                     </div>
                   </div>
-                  <h2 className="mt-5 text-xl font-semibold text-[#0F1720]">
+                  <h3 className="mt-5 text-lg font-semibold text-[#0F1720]">
                     {pillar.title}
-                  </h2>
-                  <p className="mt-3.5 text-sm text-[#4A5868] leading-relaxed font-light">
+                  </h3>
+                  <p className="mt-3 text-sm sm:text-[15px] text-[#4A5868] leading-relaxed">
                     {pillar.desc}
                   </p>
                 </div>
@@ -84,7 +84,7 @@ export function PlatformSection({ t, lang = 'en' }) {
                   {pillar.highlights.map((h) => (
                     <span
                       key={h}
-                      className="px-3 py-1 rounded-full bg-white/90 border border-[#16202A]/10 text-[11px] font-medium text-[#16202A]"
+                      className="px-3 py-1 rounded-full bg-white/90 border border-[#16202A]/10 text-xs font-medium text-[#16202A]"
                     >
                       {h}
                     </span>
@@ -100,12 +100,12 @@ export function PlatformSection({ t, lang = 'en' }) {
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.16 }}
-          className="mt-14 glass-warm rounded-3xl p-6 sm:p-9"
+          className="mt-12 glass-warm rounded-3xl p-6 sm:p-9"
         >
           <div className="grid lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <span className="font-mono text-[11px] tracking-[0.16em] text-[#2B5B7E] uppercase">
+                <span className="text-xs font-medium tracking-[0.12em] text-[#2B5B7E] uppercase">
                   {t.platform.phaseLab.badge}
                 </span>
                 <div className="inline-flex rounded-full p-1 bg-[#F2EFE9] border border-[#16202A]/10">
@@ -170,10 +170,10 @@ export function PlatformSection({ t, lang = 'en' }) {
                       className="w-full h-full object-cover"
                     />
                     <div className="pointer-events-none absolute inset-x-4 bottom-3 grid grid-cols-2 gap-4 text-center">
-                      <div className="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md border border-[#16202A]/10 text-[11px] font-mono text-[#0F1720]">
+                      <div className="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md border border-[#16202A]/10 text-xs font-medium text-[#0F1720]">
                         {t.platform.phaseLab.diagramLeft}
                       </div>
-                      <div className="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md border border-[#16202A]/10 text-[11px] font-mono text-[#0F1720]">
+                      <div className="px-3 py-1.5 rounded-xl bg-white/90 backdrop-blur-md border border-[#16202A]/10 text-xs font-medium text-[#0F1720]">
                         {t.platform.phaseLab.diagramRight}
                       </div>
                     </div>
@@ -185,21 +185,22 @@ export function PlatformSection({ t, lang = 'en' }) {
             {/* Right Interactive Thermal Phase Simulator */}
             <div className="lg:col-span-5 flex flex-col justify-between gap-6">
               <div>
-                <h2 className="font-serif text-2xl sm:text-3xl text-[#0F1720]">
+                <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#0F1720]">
                   {t.platform.phaseLab.title}
                 </h2>
-                <p className="mt-3 text-sm text-[#4A5868] leading-relaxed font-light">
+                <p className="mt-3 text-sm sm:text-[15px] text-[#4A5868] leading-relaxed">
                   {t.platform.phaseLab.desc}
                 </p>
               </div>
 
               <div className="rounded-2xl bg-white/90 border border-[#16202A]/10 p-5 shadow-sm">
-                <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="text-[#6A7886] uppercase">{t.platform.phaseLab.sliderLabel}</span>
-                  <span className="text-base font-semibold text-[#2B5B7E]">{temp}°C</span>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium text-[#6A7886] uppercase tracking-[0.08em]">
+                    {t.platform.phaseLab.sliderLabel}
+                  </span>
+                  <span className="font-mono text-lg font-semibold text-[#2B5B7E]">{temp}°C</span>
                 </div>
 
-                {/* Translucent Clear -> Uniform Porcelain White Preview */}
                 <div className="mt-4 relative h-20 rounded-xl overflow-hidden border border-[#16202A]/12 flex items-center justify-center">
                   <div
                     className="absolute inset-0 transition-opacity duration-300"
@@ -216,7 +217,7 @@ export function PlatformSection({ t, lang = 'en' }) {
                         'linear-gradient(135deg, #FFFFFF 0%, #F7F5F0 55%, #FFFFFF 100%)',
                     }}
                   />
-                  <span className="relative z-10 px-4 py-1.5 rounded-full text-xs font-mono font-medium bg-white/88 text-[#0F1720] border border-[#16202A]/12 shadow-sm">
+                  <span className="relative z-10 px-4 py-1.5 rounded-full text-xs font-medium bg-white/88 text-[#0F1720] border border-[#16202A]/12 shadow-sm">
                     {stateLabel}
                   </span>
                 </div>
@@ -232,7 +233,7 @@ export function PlatformSection({ t, lang = 'en' }) {
                     className="w-full optical-slider"
                     aria-label={t.platform.phaseLab.sliderLabel}
                   />
-                  <div className="mt-2 flex justify-between text-[11px] font-mono text-[#6A7886]">
+                  <div className="mt-2 flex justify-between text-xs text-[#6A7886]">
                     <button type="button" onClick={() => setTemp(4)} className="hover:text-[#2B5B7E]">
                       {lang === 'zh' ? '4°C 透明态' : '4°C Clear'}
                     </button>
